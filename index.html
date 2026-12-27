@@ -2050,7 +2050,7 @@ function freshState(){
   return {cards: JSON.parse(JSON.stringify(SEED)).map(c=>Object.assign({tags:[],history:[{at:new Date().toISOString(),action:"بيانات نموذجية أولية",note:""}],createdAt:new Date().toISOString(),hadith:c.hadith||{}},c)),
           reports:[], questions:[], liked:[], saved:[], settings:{pinHash:Core.hashPin("1234"), theme:"auto"}, role:"reader", seedVersion:SEED_VERSION};
 }
-const SEED_VERSION = 7;
+const SEED_VERSION = 8;
 // المشاركات المحفوظة بالنموذج القديم (نص واحد بلا نوع): تُحوَّل إلى شواهد، وما لم يُعرف نوعه يبقى «نصاً مستشهداً به» ويُنبَّه المراجع
 function migrateEvidence(s){
   const seedIds = new Set(SEED.map(x=>x.id));
@@ -2079,6 +2079,9 @@ function foldSources(s){
   });
 }
 function migrate(s){
+  // البطاقات الجديدة في كل إصدار تُضاف دائماً لمن فتح المنصة من قبل، حتى لو نُسي رفع رقم الإصدار
+  const have = new Set(s.cards.map(c=>c.id));
+  SEED.forEach(seed=>{ if (!have.has(seed.id)) s.cards.push(Object.assign({tags:[],history:[{at:new Date().toISOString(),action:"بيانات نموذجية أولية",note:""}],createdAt:new Date().toISOString(),hadith:seed.hadith||{}}, JSON.parse(JSON.stringify(seed)))); });
   if ((s.seedVersion||1) >= SEED_VERSION) return;
   const keep = ["status","likes","history","verified","reviewNote","approvedAt","autoHidden","createdAt"];
   SEED.forEach(seed=>{
@@ -3620,7 +3623,7 @@ if (!/jsdom/i.test(navigator.userAgent)) setInterval(()=>{ checkAdhan(); const a
 </script>
 <script>
 // إصدار التطبيق، ويقرؤه GitHub Actions رقماً للإصدار
-const APP_VERSION='1.0.4';
+const APP_VERSION='1.0.5';
 (function(){
   var cap = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   // داخل تطبيق أندرويد: الروابط الخارجية (واتساب، يوتيوب، الدرر…) تفتح في تطبيقها أو المتصفح
