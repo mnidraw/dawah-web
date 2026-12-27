@@ -295,6 +295,15 @@ nav.bottom button.fab .circle svg{width:26px;height:26px}
 @media(min-width:980px){.feed{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .fcard{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:14px 14px 10px;display:flex;flex-direction:column;gap:8px;transition:transform .2s,box-shadow .2s;animation:fade .3s ease}
 .fcard:hover{box-shadow:0 4px 14px rgba(30,45,38,.07)}
+.fcard{border-color:color-mix(in srgb,var(--goldAccent) 38%,transparent)}
+.fcard:hover{border-color:color-mix(in srgb,var(--goldAccent) 70%,transparent);box-shadow:0 4px 14px rgba(138,106,34,.10)}
+.secframe{background:var(--surface);border:1.5px solid color-mix(in srgb,var(--goldAccent) 45%,transparent);border-radius:20px;padding:10px 12px 12px}
+.sfh{display:flex;align-items:center;gap:8px;margin:0 2px 8px}
+.sfh b{display:inline-flex;align-items:center;gap:6px;color:var(--gold);font-size:15.5px}
+.sfh b svg{color:var(--goldAccent)}
+.sfh small{margin-inline-start:auto;color:var(--muted);font-size:12px}
+html[data-layout="mobile"] .secframe{padding:8px 8px 10px;border-radius:16px}
+html[data-layout="mobile"] .sfh small{display:none}
 @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 .fcard .fh{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
 .stag{font-size:12px;padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--h) 12%,var(--surface));color:var(--h);font-weight:600}
@@ -710,13 +719,17 @@ const Core = (() => {
     ["abha","أبها","Abha",18.2164,42.5053,"Asia/Riyadh"],["tabuk","تبوك","Tabuk",28.3835,36.5662,"Asia/Riyadh"],
     ["kuwait","الكويت","Kuwait City",29.3759,47.9774,"Asia/Kuwait"],["doha","الدوحة","Doha",25.2854,51.5310,"Asia/Qatar"],
     ["dubai","دبي","Dubai",25.2048,55.2708,"Asia/Dubai"],["amman","عمّان","Amman",31.9454,35.9284,"Asia/Amman"],
-    ["damascus","دمشق","Damascus",33.5138,36.2765,"Asia/Damascus"],["cairo","القاهرة","Cairo",30.0444,31.2357,"Africa/Cairo"]
+    ["damascus","دمشق","Damascus",33.5138,36.2765,"Asia/Damascus"],["cairo","القاهرة","Cairo",30.0444,31.2357,"Africa/Cairo"],
+    ["aleppo","حلب","Aleppo",36.2021,37.1343,"Asia/Damascus","mwl"]
   ];
+  // طرق الحساب: أم القرى للجميع، وحلب برابطة العالم الإسلامي (الفجر 18°، العشاء 17°) كما تعتمده مواقع المواقيت السورية
+  const METHODS = {uq:{fajr:18.5, ishaMin:90}, mwl:{fajr:18, isha:17}};
   // الكسوف والخسوف كما يُرى من السعودية (الظهران) حسب timeanddate.com، بلا الخسوف شبه الظلي
   const ECLIPSES = [["2027-08-02","solar"],["2028-07-06","lunar"],["2028-12-31","lunar"],["2029-06-26","lunar"],["2029-12-20","lunar"],
     ["2030-06-01","solar"],["2030-06-15","lunar"],["2031-05-21","solar"],["2032-04-25","lunar"],["2032-10-18","lunar"],["2033-04-14","lunar"],["2034-03-20","solar"]];
   // مواقيت الصلاة بطريقة أم القرى: الفجر 18.5°، العصر بظل المثل، العشاء بعد المغرب بتسعين دقيقة (وبمئة وعشرين في رمضان)
-  function prayerTimes(y, m, d, lat, lng, ramadan){
+  function prayerTimes(y, m, d, lat, lng, ramadan, method){
+    const MT = METHODS[method||"uq"] || METHODS.uq;
     const R=Math.PI/180, sin=x=>Math.sin(x*R), cos=x=>Math.cos(x*R), tan=x=>Math.tan(x*R);
     const asin=x=>Math.asin(x)/R, acos=x=>Math.acos(x)/R, atan2=(a,b)=>Math.atan2(a,b)/R, acot=x=>Math.atan(1/x)/R;
     const fix=(a,b)=>{ a=a-b*Math.floor(a/b); return a<0?a+b:a; };
@@ -730,10 +743,11 @@ const Core = (() => {
     const angleTime=(ang,t,ccw)=>{ const dc=sun(t).decl; const T=acos((-sin(ang)-sin(dc)*sin(lat))/(cos(dc)*cos(lat)))/15; return noon(t)+(ccw?-T:T); };
     const asrT=t=>{ const dc=sun(t).decl; return angleTime(-acot(1+tan(Math.abs(lat-dc))),t); };
     let h={fajr:5,sunrise:6,dhuhr:12,asr:13,maghrib:18};
-    for (let i=0;i<2;i++){ const f=x=>x/24; h={fajr:angleTime(18.5,f(h.fajr),true), sunrise:angleTime(0.833,f(h.sunrise),true), dhuhr:noon(f(h.dhuhr)), asr:asrT(f(h.asr)), maghrib:angleTime(0.833,f(h.maghrib))}; }
+    for (let i=0;i<2;i++){ const f=x=>x/24; h={fajr:angleTime(MT.fajr,f(h.fajr),true), sunrise:angleTime(0.833,f(h.sunrise),true), dhuhr:noon(f(h.dhuhr)), asr:asrT(f(h.asr)), maghrib:angleTime(0.833,f(h.maghrib))}; }
     const base=Date.UTC(y,m-1,d), out={};
     for (const k in h) out[k]=new Date(base+Math.round((h[k]-lng/15)*60)*60000);
-    out.isha=new Date(out.maghrib.getTime()+(ramadan?120:90)*60000);
+    if (MT.isha){ const it=fix(angleTime(MT.isha,(h.maghrib+1.3)/24),24); out.isha=new Date(base+Math.round((it-lng/15)*60)*60000); }
+    else out.isha=new Date(out.maghrib.getTime()+(ramadan?120:MT.ishaMin)*60000);
     return out;
   }
   const PATHS = [
@@ -967,7 +981,7 @@ const Core = (() => {
     const p = PATHS.find(x=>x.id===pathId); if(!p || day<0 || day>=p.days) throw new Error("يوم غير صحيح");
     return toggleIn(arr, day);
   }
-  return {isKhatira,hasRuling,EVKINDS,quoteKindOf,searchTopics,addSuggestion,suggestionGroups,OCCT,CITIES,ECLIPSES,prayerTimes,FORMATS,CHANNELS,PATHS,togglePathDay,SECTIONS,TYPES,STATUS,MANUAL_CHECKS,REPORT_REASONS,AUTO_HIDE,ADD_KINDS,TYPE_GROUPS,addQuestion,closeQuestion,toggleLike,toggleSave,groupByType,strip,isUrl,autoChecks,manualChecksFor,canApprove,newCard,submit,approve,reject,unpublish,addReport,closeReport,publicCards,topics,search,counts,exportData,importData,hashPin};
+  return {METHODS,isKhatira,hasRuling,EVKINDS,quoteKindOf,searchTopics,addSuggestion,suggestionGroups,OCCT,CITIES,ECLIPSES,prayerTimes,FORMATS,CHANNELS,PATHS,togglePathDay,SECTIONS,TYPES,STATUS,MANUAL_CHECKS,REPORT_REASONS,AUTO_HIDE,ADD_KINDS,TYPE_GROUPS,addQuestion,closeQuestion,toggleLike,toggleSave,groupByType,strip,isUrl,autoChecks,manualChecksFor,canApprove,newCard,submit,approve,reject,unpublish,addReport,closeReport,publicCards,topics,search,counts,exportData,importData,hashPin};
 })();
 if (typeof module !== "undefined") module.exports = Core;
 </script>
@@ -1804,6 +1818,7 @@ const ICONS = {
   bell:'<path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 004 0"/>',
   moonstar:'<path d="M19 15A8 8 0 019 5a8 8 0 1010 10z"/><path d="M17 4l.6 1.4L19 6l-1.4.6L17 8l-.6-1.4L15 6l1.4-.6z"/>',
   list:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>',
+  star8:'<rect x="6" y="6" width="12" height="12"/><rect x="6" y="6" width="12" height="12" transform="rotate(45 12 12)"/>',
   lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>'
 };
 const icon = (n, extra="") => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ${extra}>${ICONS[n]||""}</svg>`;
@@ -2009,7 +2024,7 @@ function noevSync(){
 function hijriOf(date, tz){
   try{ const o={}; new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{timeZone:tz,day:"numeric",month:"numeric"}).formatToParts(date).forEach(p=>o[p.type]=p.value); return {m:+o.month,d:+o.day}; }catch(e){ return null; }
 }
-function timesFor(date, C, ramadan){ const P=cityParts(date,C[5]); return Core.prayerTimes(P.y,P.m,P.d,C[3],C[4],ramadan); }
+function timesFor(date, C, ramadan){ const P=cityParts(date,C[5]); return Core.prayerTimes(P.y,P.m,P.d,C[3],C[4],ramadan,C[6]); }
 function ctx(){
   const C = cityOf(), pv = route.preview||"";
   let now = new Date();
@@ -2504,7 +2519,7 @@ function prayerCardHTML(){
     ${pv?`<div class="pvnote">${t("معاينة:","Preview:")} ${esc(t(pv[1],pv[2]))} · ${t("الساعة المعروضة","Shown time")} ${fmtTime(X.now,tz)}</div>`:""}
     <div class="prrow">${tiles}</div>
     ${phase}
-    <div class="prnote">${t("تُحسب على جهازك بطريقة أم القرى، والعشاء في رمضان بعد المغرب بساعتين. يبدأ الضحى بعد الشروق بربع ساعة تقريباً، وينتهي قبل الظهر بنحو عشر دقائق.","Calculated on your device with the Umm al-Qura method; in Ramadan, Isha is two hours after Maghrib. Duha starts about a quarter of an hour after sunrise and ends about ten minutes before Dhuhr.")}</div>
+    <div class="prnote">${C[6]==="mwl" ? t("تُحسب على جهازك بطريقة رابطة العالم الإسلامي (الفجر 18°، والعشاء 17°)، وهي المعتمدة في مواقع المواقيت السورية. يبدأ الضحى بعد الشروق بربع ساعة تقريباً، وينتهي قبل الظهر بنحو عشر دقائق.","Calculated on your device with the Muslim World League method (Fajr 18°, Isha 17°), as used by Syrian prayer-time sites. Duha starts about a quarter of an hour after sunrise and ends about ten minutes before Dhuhr.") : t("تُحسب على جهازك بطريقة أم القرى، والعشاء في رمضان بعد المغرب بساعتين. يبدأ الضحى بعد الشروق بربع ساعة تقريباً، وينتهي قبل الظهر بنحو عشر دقائق.","Calculated on your device with the Umm al-Qura method; in Ramadan, Isha is two hours after Maghrib. Duha starts about a quarter of an hour after sunrise and ends about ten minutes before Dhuhr.")}</div>
   </section>`;
 }
 // تنبيه الأذان: مرئي (إشعار المتصفح ولافتة في الصفحة)، والصوتي متوقف مؤقتاً
@@ -2582,7 +2597,8 @@ function viewHome(){
   ${previewBarHTML()}
   <div class="herogrid">${dayCardHTML()}${adhkarCardHTML()}</div>
   ${prayerCardHTML()}
-  <div class="fbar">
+  <div class="fbar secframe">
+    <div class="sfh"><b>${icon("star8",'width="17" height="17"')} ${t("الأقسام","Sections")}</b><small>${t("اختر قسماً لتصفّح بطاقاته","Pick a section to browse its cards")}</small></div>
     <div class="secgrid" role="tablist" aria-label="${t("تصفية حسب القسم","Filter by section")}"><button class="chip ${!hs?"on":""}" data-hsec="">${t("الكل","All")} <span class="cn">${pubAll.length}</span></button>${Core.SECTIONS.map(x=>`<button class="chip ${hs===x.id?"on":""}" data-hsec="${x.id}">${esc(secName(x))} <span class="cn">${cnt(x.id)}</span></button>`).join("")}
     ${searchCellHTML()}
     <div class="sortcell" hidden><label class="sr" for="sortSel">${t("الترتيب","Sort")}</label><select id="sortSel">
@@ -3336,7 +3352,7 @@ if (!/jsdom/i.test(navigator.userAgent)) setInterval(()=>{ checkAdhan(); const a
 </script>
 <script>
 // إصدار التطبيق، ويقرؤه GitHub Actions رقماً للإصدار
-const APP_VERSION='1.0.1';
+const APP_VERSION='1.0.2';
 (function(){
   var cap = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   // داخل تطبيق أندرويد: الروابط الخارجية (واتساب، يوتيوب، الدرر…) تفتح في تطبيقها أو المتصفح
