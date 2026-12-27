@@ -524,6 +524,7 @@ html[data-layout="mobile"] .api{font-size:13.5px} html[data-layout="mobile"] .ap
 .aptoggle .chev{font-size:11px}
 .occt.long{font-size:14.5px;line-height:1.85}
 .qread{font-weight:600}
+.islogan{color:var(--gold);font-weight:700;font-size:17px;margin:-4px 0 6px}
 .azbtns{margin-top:auto;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .azb{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--surface);color:var(--gold);font-weight:600;font-size:13.5px;border-radius:999px;padding:4px 12px;cursor:pointer;font-family:inherit}
 .azb.fin{color:var(--ok)}
@@ -625,7 +626,7 @@ html[data-layout="mobile"] #app{overflow-wrap:anywhere}
 <body>
 <header class="top"><div class="wrap">
   <div class="logo applogo" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#1B4332"/><g fill="none" stroke="#C9A24B" stroke-width="23.3" stroke-linejoin="round"><rect x="114" y="114" width="284.1" height="284.1"/><rect x="114" y="114" width="284.1" height="284.1" transform="rotate(45 256 256)"/></g><path d="M256 209.4 C224.2 190.3 181.8 186 145.8 192.4 L145.8 317.5 C181.8 311.1 224.2 315.4 256 336.6 Z" fill="#FBF7EE"/><path d="M256 209.4 C287.8 190.3 330.2 186 366.2 192.4 L366.2 317.5 C330.2 311.1 287.8 315.4 256 336.6 Z" fill="#FBF7EE"/><path d="M256 209.4 L256 336.6" stroke="#1B4332" stroke-width="9.5" stroke-linecap="round"/></svg></div>
-  <div class="brandname"><b>مشروع دعوى</b><small>علمٌ موثّق المصدر — صدقة جارية</small></div>
+  <div class="brandname"><b>مشروع دعوى</b><small>كلنا دعاة</small></div>
 
   <span id="rolePill" class="rolepill" hidden>وضع المراجع</span>
   <button class="iconbtn revbtn" id="reviewBtn" data-nav="review" title="لوحة المراجع" aria-label="لوحة المراجع" hidden></button>
@@ -2056,7 +2057,7 @@ function applyLang(){
   $("#langBtn").textContent = lang()==="en" ? "ع" : "EN";
   $("#aboutBtn").title = t("عن المنصة","About");
   document.querySelector(".brandname b").textContent = t(APP_NAME.ar, APP_NAME.en);
-  document.querySelector(".brandname small").textContent = t("علمٌ موثّق المصدر — صدقة جارية","Verified knowledge — an ongoing charity");
+  document.querySelector(".brandname small").textContent = t("كلنا دعاة","We all call to good");
   $("#rolePill").textContent = t("وضع المراجع","Reviewer mode");
 
   $("#addTop").innerHTML = icon("plus") + " " + t("أضف خاطرة","Add a reflection");
@@ -2100,6 +2101,7 @@ function introSlides(){
     `<div class="iapp" aria-hidden="true">${APP_ICON}</div>
      <div class="ibasm" lang="ar" dir="rtl">بسم الله الرحمن الرحيم</div>
      <h2 class="iname">${esc(t(APP_NAME.ar, APP_NAME.en))}</h2>
+     <div class="islogan">${t("كلنا دعاة","We all call to good")}</div>
      <p class="ilead">${t("كلمة صادقة موثّقة تقرّبك من دينك بلغة قريبة","A truthful, well-sourced word in plain language that brings you closer to your faith")}</p>
      <p class="isub">${t("منصة مجانية خالصة لوجه الله، تزيد الوعي الديني والاجتماعي.","A free platform made purely for the sake of Allah, raising religious and social awareness.")}</p>`,
     `<h2 class="ititle">${t("ماذا تجد هنا؟","What you will find here")}</h2>
@@ -3334,7 +3336,7 @@ if (!/jsdom/i.test(navigator.userAgent)) setInterval(()=>{ checkAdhan(); const a
 </script>
 <script>
 // إصدار التطبيق، ويقرؤه GitHub Actions رقماً للإصدار
-const APP_VERSION='1.0.0';
+const APP_VERSION='1.0.1';
 (function(){
   var cap = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   // داخل تطبيق أندرويد: الروابط الخارجية (واتساب، يوتيوب، الدرر…) تفتح في تطبيقها أو المتصفح
