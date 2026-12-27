@@ -279,8 +279,32 @@ nav.bottom button.fab .circle svg{width:26px;height:26px}
 .azc .azmore{margin-top:auto;align-self:center;border:0;background:transparent;color:var(--gold);font-weight:600;font-size:14px;cursor:pointer}
 .season{display:flex;gap:10px;align-items:center;background:var(--goldSoft);color:var(--gold);border-radius:14px;padding:10px 14px;margin:0 0 12px;font-weight:600}
 .season svg{width:20px;height:20px}
+/* ===== المواسم: ألوان هادئة مسطحة، وتتبدل تلقائياً بالتاريخ الهجري ===== */
+.season{position:relative;overflow:hidden;background:var(--sBand,var(--goldSoft));color:var(--sInk,var(--gold));border:1px solid color-mix(in srgb,var(--goldAccent) 40%,transparent)}
+.season::after{content:"";position:absolute;inset:0 0 0 auto;width:120px;background:var(--ornGold);background-size:40px 40px;opacity:.35;pointer-events:none}
+.season svg{width:22px;height:22px;flex:none;color:var(--goldAccent)}
+.pvtag{position:relative;z-index:1;font-size:12px;font-weight:700;color:var(--warn);background:var(--warnSoft);border:1px solid color-mix(in srgb,var(--warn) 35%,transparent);border-radius:999px;padding:1px 10px}
+.seasonrow{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:12px;margin:0 0 16px;align-items:stretch;grid-auto-rows:1fr}
+.seasontxt{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;text-align:center;background:var(--surface);border:1px solid color-mix(in srgb,var(--goldAccent) 38%,transparent);border-radius:var(--r);padding:16px 18px;position:relative;overflow:hidden}
+.seasontxt::before{content:"";position:absolute;inset:0;background:var(--ornGold);background-size:48px 48px;opacity:.12;pointer-events:none}
+.seasontxt .stx{position:relative;font-family:var(--text);font-size:19px;line-height:2;color:var(--ink)}
+.seasontxt .stx.q{font-family:var(--quran);font-size:21px;color:var(--brand2)}
+.seasontxt small{position:relative;color:var(--muted);font-size:12.5px}
+.seasontxt.solo{padding:14px 18px}
+@media(max-width:639px){.seasonrow{grid-template-columns:1fr;grid-auto-rows:auto}.seasonrow:not(.c0) .seasontxt{display:none}}
+html[data-layout="mobile"] .seasonrow{grid-template-columns:1fr!important;grid-auto-rows:auto;gap:10px}
+html[data-layout="mobile"] .seasonrow:not(.c0) .seasontxt{display:none}
+html[data-season] body{background-image:var(--sOrn);background-size:64px 64px;background-attachment:fixed}
+html[data-season="ramadan"]:not([data-theme="dark"]){--bg:#F4F2F8;--brand:#3C4282;--brand2:#2A2F66;--brandSoft:#E6E6F2;--hero:#2A2F66;--goldSoft:#F7F2E4;--sBand:#ECEAF5;--sInk:#3C4282;--sOrn:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='56'%20height='56'%20viewBox='0%200%2056%2056'%3E%3Cg%20fill='none'%20stroke='%23E2DEEE'%20stroke-width='1'%3E%3Crect%20x='16'%20y='16'%20width='24'%20height='24'/%3E%3Crect%20x='16'%20y='16'%20width='24'%20height='24'%20transform='rotate%2845%2028%2028%29'/%3E%3Ccircle%20cx='28'%20cy='28'%20r='5'/%3E%3Cpath%20d='M0%200L11%2011M56%200L45%2011M0%2056L11%2045M56%2056L45%2045M28%200v6M28%2050v6M0%2028h6M50%2028h6'/%3E%3C/g%3E%3C/svg%3E")}
+html[data-season="last10"]:not([data-theme="dark"]){--bg:#EEF0F6;--brand:#27305F;--brand2:#1C2348;--brandSoft:#E1E4F0;--hero:#1C2348;--goldAccent:#D4AE52;--goldSoft:#F6F0DE;--sBand:#E2E5F1;--sInk:#27305F;--sOrn:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='56'%20height='56'%20viewBox='0%200%2056%2056'%3E%3Cg%20fill='none'%20stroke='%23DADDEB'%20stroke-width='1'%3E%3Crect%20x='16'%20y='16'%20width='24'%20height='24'/%3E%3Crect%20x='16'%20y='16'%20width='24'%20height='24'%20transform='rotate%2845%2028%2028%29'/%3E%3Ccircle%20cx='28'%20cy='28'%20r='5'/%3E%3Cpath%20d='M0%200L11%2011M56%200L45%2011M0%2056L11%2045M56%2056L45%2045M28%200v6M28%2050v6M0%2028h6M50%2028h6'/%3E%3C/g%3E%3C/svg%3E")}
+html[data-season="fitr"]:not([data-theme="dark"]){--bg:#FBF6EC;--brand:#2F7466;--brand2:#20574C;--brandSoft:#E4F0EC;--hero:#20574C;--sBand:#F5EDDA;--sInk:#2F7466;--sOrn:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='56'%20height='56'%20viewBox='0%200%2056%2056'%3E%3Cg%20fill='none'%20stroke='%23EFE3C6'%20stroke-width='1'%3E%3Crect%20x='16'%20y='16'%20width='24'%20height='24'/%3E%3Crect%20x='16'%20y='16'%20width='24'%20height='24'%20transform='rotate%2845%2028%2028%29'/%3E%3Ccircle%20cx='28'%20cy='28'%20r='5'/%3E%3Cpath%20d='M0%200L11%2011M56%200L45%2011M0%2056L11%2045M56%2056L45%2045M28%200v6M28%2050v6M0%2028h6M50%2028h6'/%3E%3C/g%3E%3C/svg%3E")}
+html[data-season="hajj"]:not([data-theme="dark"]){--bg:#F8F2E6;--brand:#7A5326;--brand2:#5C3D1A;--brandSoft:#F1E7D6;--hero:#5C3D1A;--goldAccent:#B98B3C;--gold:#7A5A1E;--sBand:#F2E8D4;--sInk:#7A5326;--sOrn:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='56'%20height='56'%20viewBox='0%200%2056%2056'%3E%3Cg%20fill='none'%20stroke='%23EADFC8'%20stroke-width='1'%3E%3Crect%20x='16'%20y='16'%20width='24'%20height='24'/%3E%3Crect%20x='16'%20y='16'%20width='24'%20height='24'%20transform='rotate%2845%2028%2028%29'/%3E%3Ccircle%20cx='28'%20cy='28'%20r='5'/%3E%3Cpath%20d='M0%200L11%2011M56%200L45%2011M0%2056L11%2045M56%2056L45%2045M28%200v6M28%2050v6M0%2028h6M50%2028h6'/%3E%3C/g%3E%3C/svg%3E")}
+html[data-season="adha"]:not([data-theme="dark"]){--bg:#F4F7F1;--brand:#3D7650;--brand2:#2B5A3B;--brandSoft:#E3EEE5;--hero:#2B5A3B;--sBand:#E8F0E4;--sInk:#3D7650;--sOrn:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='56'%20height='56'%20viewBox='0%200%2056%2056'%3E%3Cg%20fill='none'%20stroke='%23DFE7D7'%20stroke-width='1'%3E%3Crect%20x='16'%20y='16'%20width='24'%20height='24'/%3E%3Crect%20x='16'%20y='16'%20width='24'%20height='24'%20transform='rotate%2845%2028%2028%29'/%3E%3Ccircle%20cx='28'%20cy='28'%20r='5'/%3E%3Cpath%20d='M0%200L11%2011M56%200L45%2011M0%2056L11%2045M56%2056L45%2045M28%200v6M28%2050v6M0%2028h6M50%2028h6'/%3E%3C/g%3E%3C/svg%3E")}
+html[data-season][data-theme="dark"]{--sOrn:none}
+
 .fbar{display:flex;align-items:center;gap:10px;margin:20px 0 10px}
 .fbar{display:block}
+.fbar.secframe{margin-bottom:20px}
 /* أزرار الأقسام: شبكة ثابتة بلا تمرير أفقي. الحاسوب: سبعة أعمدة متساوية، والترتيب بعرض زرّين في آخر السطر الثاني */
 .secgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:8px}
 .secgrid .chip{white-space:normal;line-height:1.35;border-radius:12px;padding:7px 6px;min-height:44px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 4px;text-align:center;font-size:13px;min-width:0}
@@ -299,8 +323,9 @@ nav.bottom button.fab .circle svg{width:26px;height:26px}
 .fcard:hover{border-color:color-mix(in srgb,var(--goldAccent) 70%,transparent);box-shadow:0 4px 14px rgba(138,106,34,.10)}
 .secframe{background:var(--surface);border:1.5px solid color-mix(in srgb,var(--goldAccent) 45%,transparent);border-radius:20px;padding:10px 12px 12px}
 .sfh{display:flex;align-items:center;gap:8px;margin:0 2px 8px}
-.sfh b{display:inline-flex;align-items:center;gap:6px;color:var(--gold);font-size:15.5px}
-.sfh b svg{color:var(--goldAccent)}
+.sfh b{display:inline-flex;align-items:center;gap:6px}
+.sfh b svg{color:inherit}
+.prh b,.sfh b{color:var(--brand);font-size:16px;font-weight:700;font-family:var(--ui)}
 .sfh small{margin-inline-start:auto;color:var(--muted);font-size:12px}
 html[data-layout="mobile"] .secframe{padding:8px 8px 10px;border-radius:16px}
 html[data-layout="mobile"] .sfh small{display:none}
@@ -417,6 +442,8 @@ h2.sec svg{display:none}
 .fsearch{flex:1;min-width:0;display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:0 10px;min-height:44px}
 .fsearch input{flex:1;min-width:0;border:0;background:transparent;font-size:14px;color:var(--ink);outline:none}
 .fsearch:focus-within{border-color:var(--brand)}
+.fsearch{background:var(--goldSoft);border-color:color-mix(in srgb,var(--goldAccent) 55%,transparent)}
+.fsearch svg{color:var(--gold)}
 .sortwrap{position:relative}
 .sortbtn{height:100%;min-height:44px;width:44px;border:1px solid var(--line);background:var(--surface);border-radius:12px;color:var(--brand);cursor:pointer;display:grid;place-items:center}
 .sortmenu{position:absolute;inset-inline-end:0;top:calc(100% + 4px);background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);z-index:20;min-width:150px;padding:4px;display:flex;flex-direction:column}
@@ -512,6 +539,9 @@ html[data-layout="mobile"] .iname{font-size:21px}
 .apfin{align-self:flex-end;margin-top:6px;display:inline-flex;align-items:center;gap:5px;border:1px solid var(--brand);background:var(--brand);color:#fff;border-radius:10px;padding:5px 14px;font-size:13.5px;cursor:pointer}
 [dir="ltr"] .apfin{align-self:flex-end}
 [data-theme="dark"] .apfin{color:#0f1614}
+.aplist .apfin{position:absolute;bottom:6px;inset-inline-end:6px;margin:0;border-radius:999px;padding:6px 16px;box-shadow:0 3px 10px rgba(20,40,30,.22);z-index:2}
+.aplist .apscroll{padding-bottom:42px}
+.apsplit.narrow .aplist{position:relative}
 html[data-layout="mobile"] .api{font-size:13.5px} html[data-layout="mobile"] .api .apt [lang="ar"]{font-size:15px}
 /* القائمة لا تغيّر حجم البطاقة: تملأ المساحة المتاحة وتتمرر داخلها */
 .aplist{position:relative;min-height:0}
@@ -1818,6 +1848,9 @@ const ICONS = {
   bell:'<path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 004 0"/>',
   moonstar:'<path d="M19 15A8 8 0 019 5a8 8 0 1010 10z"/><path d="M17 4l.6 1.4L19 6l-1.4.6L17 8l-.6-1.4L15 6l1.4-.6z"/>',
   list:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>',
+  lantern:'<path d="M12 2v2M9.5 4h5"/><path d="M8 8.5L9.5 4h5L16 8.5"/><path d="M8 8.5h8l-1 9H9z"/><path d="M12 10.5v5M9 17.5h6l-1 2.5h-4z"/>',
+  stars:'<path d="M9 3l1.6 3.9L14.5 8l-3.9 1.6L9 13.5 7.4 9.6 3.5 8l3.9-1.1z"/><path d="M17 12l.9 2.1 2.1.9-2.1.9L17 18l-.9-2.1-2.1-.9 2.1-.9z"/><path d="M18 3.5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z"/>',
+  kaaba:'<path d="M4 7.5L12 5l8 2.5v10L12 20l-8-2.5z"/><path d="M4 7.5L12 10l8-2.5M12 10v10"/><path d="M4 10.5L12 13l8-2.5"/><path d="M14.5 15.2v2.6"/>',
   star8:'<rect x="6" y="6" width="12" height="12"/><rect x="6" y="6" width="12" height="12" transform="rotate(45 12 12)"/>',
   lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>'
 };
@@ -1954,20 +1987,38 @@ const Sync = (()=>{
   function logout(){ pass = null; }
   return {on, call, queue, flush, pull, login, adminPull, adminCard, adminClose, logout, isSeed, hasPass:()=>!!pass};
 })();
+if (state.settings && state.settings.seasonPreview){ delete state.settings.seasonPreview; }
 if (Sync.on() && state.role==="reviewer"){ state.role="reader"; save(); }   // كلمة مرور المراجع تُطلب في كل جلسة ولا تُحفظ
 const typeName = ty => ({ayah:t("آية وتفسير","Verse & tafsir"),hadith:t("حديث","Hadith"),fatwa:t("فتوى منقولة","Quoted fatwa"),topic:t("قضية","Issue"),dhikr:t("ذِكر","Dhikr")})[ty]||"";
 const chanById = id => Core.CHANNELS.find(c=>c.id===id);
 const todayKey = () => { const d=new Date(); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); };
 function hijri(){ try{ const p = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn",{month:"numeric",day:"numeric"}).formatToParts(new Date()); return {m:+p.find(x=>x.type==="month").value, d:+p.find(x=>x.type==="day").value}; }catch(_){ return null; } }
+// معاينة الموسم من «معاينة الحالات» فقط؛ «الوضع الحقيقي» يعيده إلى التاريخ الفعلي
+function seasonPv(){ const p = route.preview||""; if (p.indexOf("season-")===0) return p.slice(7); if (p==="iftar") return "ramadan"; if (p==="qadr"||p==="together") return "last10"; return ""; }
 function season(){
-  const pv = state.settings.seasonPreview || "auto";
-  if (pv!=="auto") return pv==="none" ? null : pv;
+  const pv = seasonPv(); if (pv) return pv==="none" ? null : pv;
   const h = hijri(); if(!h) return null;
   if (h.m===9) return h.d>=21 ? "last10" : "ramadan";
-  if (h.m===12 && h.d<=13) return "hajj";
+  if (h.m===10 && h.d<=3) return "fitr";
+  if (h.m===12 && h.d<=9) return "hajj";
+  if (h.m===12 && h.d<=13) return "adha";
   return null;
 }
-const SEASONS = {ramadan:["شهر رمضان","Ramadan","ramadan"], last10:["العشر الأواخر من رمضان","The last ten nights of Ramadan","ramadan"], hajj:["عشر ذي الحجة وأيام الحج","The ten days of Dhul-Hijjah and Hajj","hajj"]};
+// [الاسم، الاسم بالإنجليزية، موسم البطاقات، تحية الشريط، أيقونة الزخرفة]
+const SEASONS = {
+  ramadan:["شهر رمضان المبارك","Blessed Ramadan","ramadan","lantern"],
+  last10:["العشر الأواخر من رمضان","The last ten nights of Ramadan","ramadan","stars"],
+  fitr:["عيد مبارك، تقبّل الله منا ومنكم","Eid Mubarak, may Allah accept from us and you","fitr","moonstar"],
+  hajj:["عشر ذي الحجة ويوم عرفة","The ten days of Dhul-Hijjah and the Day of Arafah","hajj","kaaba"],
+  adha:["عيد أضحى مبارك، تقبّل الله منا ومنكم","Eid al-Adha Mubarak, may Allah accept from us and you","hajj","moonstar"]};
+// نصوص الموسم: آيات من quran.com (الرسم العثماني)، والتكبير أثر صحّح إسناده الألباني (الدرر السنية)
+const SEASON_TEXT = {
+  ramadan:{x:"شَهْرُ رَمَضَانَ ٱلَّذِىٓ أُنزِلَ فِيهِ ٱلْقُرْءَانُ هُدًى لِّلنَّاسِ وَبَيِّنَـٰتٍ مِّنَ ٱلْهُدَىٰ وَٱلْفُرْقَانِ", r:"البقرة: 185", q:1},
+  last10:{x:"لَيْلَةُ ٱلْقَدْرِ خَيْرٌ مِّنْ أَلْفِ شَهْرٍ", r:"القدر: 3", q:1},
+  fitr:{x:"وَلِتُكْمِلُوا۟ ٱلْعِدَّةَ وَلِتُكَبِّرُوا۟ ٱللَّهَ عَلَىٰ مَا هَدَىٰكُمْ وَلَعَلَّكُمْ تَشْكُرُونَ", r:"البقرة: 185", q:1},
+  hajj:{x:"وَيَذْكُرُوا۟ ٱسْمَ ٱللَّهِ فِىٓ أَيَّامٍ مَّعْلُومَـٰتٍ", r:"الحج: 28", q:1},
+  adha:{x:"اللهُ أكبرُ اللهُ أكبرُ، لا إلهَ إلا اللهُ، واللهُ أكبرُ اللهُ أكبرُ، وللهِ الحمدُ", r:"التكبير أيام التشريق، أثر عن ابن مسعود رضي الله عنه. الألباني، إرواء الغليل (3/125): إسناده صحيح", q:0}};
+function applySeason(){ const sn = season(); if (sn) document.documentElement.dataset.season = sn; else delete document.documentElement.dataset.season; }
 function cardOfDay(){
   const pool = Core.publicCards(state.cards).filter(c=>!c.placeholder && c.verified).sort((a,b)=>a.id.localeCompare(b.id));
   if (!pool.length) return null;
@@ -2006,6 +2057,7 @@ function stopListen(){ speakToken++; try{ window.speechSynthesis && window.speec
 function dhikrDone(id){ const dc = state.dhikr||{}; return dc.day===todayKey() ? (dc.n&&dc.n[id])||0 : 0; }
 // سياق الوقت: المدينة والمواقيت والتاريخ الهجري والمناسبة، أو حالة المعاينة
 const PRAYERS = [["fajr","الفجر","Fajr"],["dhuhr","الظهر","Dhuhr"],["asr","العصر","Asr"],["maghrib","المغرب","Maghrib"],["isha","العشاء","Isha"]];
+const SEASON_PREVIEWS = [["season-ramadan","موسم: رمضان","Season: Ramadan"],["season-last10","موسم: العشر الأواخر","Season: last ten nights"],["season-fitr","موسم: عيد الفطر","Season: Eid al-Fitr"],["season-hajj","موسم: عشر ذي الحجة ويوم عرفة","Season: Dhul-Hijjah and Arafah"],["season-adha","موسم: عيد الأضحى","Season: Eid al-Adha"]];
 const PREVIEWS = [["","الوضع الحقيقي (حسب الوقت)","Live (by the clock)"],["morning","يوم عادي صباحاً","Ordinary day, morning"],["evening","يوم عادي مساءً","Ordinary day, evening"],
   ["iftar","رمضان عند الإفطار","Ramadan, at iftar"],["qadr","العشر الأواخر من رمضان","Last ten nights of Ramadan"],["thursnight","ليلة الجمعة","Friday night"],["friday","يوم الجمعة","Friday daytime"],
   ["khusuf","يوم خسوف القمر","Lunar eclipse day"],["kusuf","يوم كسوف الشمس","Solar eclipse day"],["adhan","وقت الأذان","At the adhan"],["afterprayer","بعد الصلاة","After the prayer"],["together","حالات متزامنة: خسوف وليلة قدر وليلة جمعة","Several at once: eclipse, Laylat al-Qadr, Friday night"]];
@@ -2026,7 +2078,7 @@ function hijriOf(date, tz){
 }
 function timesFor(date, C, ramadan){ const P=cityParts(date,C[5]); return Core.prayerTimes(P.y,P.m,P.d,C[3],C[4],ramadan,C[6]); }
 function ctx(){
-  const C = cityOf(), pv = route.preview||"";
+  const C = cityOf(), pv0 = route.preview||"", pv = pv0.indexOf("season-")===0 ? "" : pv0;
   let now = new Date();
   const hj0 = hijriOf(now, C[5]);
   let ramadanDay = hj0 && hj0.m===9 ? hj0.d : 0;
@@ -2204,7 +2256,25 @@ function highlight(html, q){
 
 // ===== التوجيه =====
 let route = {view:"home", q:"", section:null, tag:null, tab:"review", editId:null, reviewId:null};
-function go(r){ if (openCardId) closeModal(); route = Object.assign({}, route, r); render(); window.scrollTo({top:0, behavior:"instant" in window ? "instant" : "auto"}); }
+const navStack = []; let hModal = false, skipPop = false;
+function hPush(tag){ try{ history.pushState({dawah:tag}, ""); return true; }catch(_){ return false; } }
+function go(r){
+  const reuse = hModal && !!$("#modalRoot").firstElementChild;
+  if (reuse){ hModal = false; $("#modalRoot").innerHTML=""; openCardId=null; } else if (openCardId) closeModal();
+  const prev = Object.assign({}, route); delete prev.sortOpen;
+  route = Object.assign({}, route, r);
+  if (prev.view!==route.view || prev.id!==route.id || prev.homeSec!==route.homeSec){ navStack.push(prev); if (navStack.length>40) navStack.shift(); if (!reuse) hPush("page"); }
+  render(); window.scrollTo({top:0, behavior:"instant" in window ? "instant" : "auto"}); }
+// زر الرجوع: يغلق النافذة المفتوحة أولاً، ثم يعود إلى الصفحة السابقة. يرجع false في الرئيسية.
+function dawahBack(){
+  if ($("#modalRoot").firstElementChild){ hModal = false; $("#modalRoot").innerHTML=""; openCardId=null; return true; }
+  if (route.sortOpen){ route.sortOpen = false; render(); return true; }
+  if (navStack.length){ route = navStack.pop(); render(); window.scrollTo(0,0); return true; }
+  if (route.view!=="home"){ route = {view:"home"}; render(); return true; }
+  return false;
+}
+window.dawahBack = dawahBack;
+window.addEventListener("popstate", ()=>{ if (skipPop){ skipPop = false; return; } if (window.__capBack) return; dawahBack(); });
 function isReviewer(){ return state.role === "reviewer"; }
 
 function shareText(c){
@@ -2566,7 +2636,7 @@ function searchCellHTML(){
 }
 function previewBarHTML(){
   return `<div class="pvbar"><label for="previewSel">${icon("eye",'width="15" height="15" style="vertical-align:-2px"')} ${t("معاينة الحالات","Preview cases")}</label>
-    <select id="previewSel">${PREVIEWS.map(p=>`<option value="${p[0]}" ${(route.preview||"")===p[0]?"selected":""}>${esc(t(p[1],p[2]))}</option>`).join("")}</select>
+    <select id="previewSel">${PREVIEWS.map(p=>`<option value="${p[0]}" ${(route.preview||"")===p[0]?"selected":""}>${esc(t(p[1],p[2]))}</option>`).join("")}<optgroup label="${t("المواسم","Seasons")}">${SEASON_PREVIEWS.map(p=>`<option value="${p[0]}" ${(route.preview||"")===p[0]?"selected":""}>${esc(t(p[1],p[2]))}</option>`).join("")}</optgroup></select>
     ${route.preview?`<small>${t("معاينة فقط، وليست الوقت الحقيقي.","Preview only, not the real time.")}</small>`:""}</div>`;
 }
 function openOcc(k){
@@ -2584,7 +2654,13 @@ function viewHome(){
   const results = route.q ? Core.search(state.cards, route.q) : null;
   const sn = season();
   const seasonBar = sn ? (()=>{ const S = SEASONS[sn]; const list = Core.publicCards(state.cards).filter(c=>c.season===S[2]);
-    return `<div class="season">${icon("moonstar")} <span style="flex:1">${esc(lang()==="en"?S[1]:S[0])}</span></div>${list.length?`<div class="feed" style="margin-bottom:16px">${list.map(feedCard).join("")}</div>`:`<div class="empty">${t("بطاقات الموسم قريباً.","Seasonal cards coming soon.")}</div>`}`; })() : "";
+    const h = hijri(), arafah = !seasonPv() && sn==="hajj" && h && h.m===12 && h.d===9;
+    const name = arafah ? t("يوم عرفة","The Day of Arafah") : (lang()==="en"?S[1]:S[0]);
+    const tag = seasonPv() ? `<span class="pvtag">${t("معاينة","Preview")}</span>` : "";
+    const ST = SEASON_TEXT[sn];
+    const txt = ST && list.length<3 ? `<div class="seasontxt${list.length?"":" solo"}">${ST.q?`<div class="stx q" dir="rtl" lang="ar">﴿${esc(ST.x)}﴾</div>`:`<div class="stx" dir="rtl" lang="ar">${esc(ST.x)}</div>`}<small dir="rtl" lang="ar">${ST.q?"["+esc(ST.r)+"]":esc(ST.r)}</small></div>` : "";
+    const n = list.length + (txt ? 1 : 0);
+    return `<div class="season">${icon(S[3],'width="22" height="22"')} <span style="flex:1">${esc(name)}</span>${tag}</div>${n?`<div class="seasonrow c${list.length}" style="--n:${n}">${list.map(feedCard).join("")}${txt}</div>`:""}`; })() : "";
   const topicsHit = results ? Core.searchTopics(route.q) : [];
   const hs = route.homeSec || "", sort = route.sort || "latest", ht = route.homeTag || "";
   const list = sortCards(homeList(), sort);
@@ -2598,7 +2674,7 @@ function viewHome(){
   <div class="herogrid">${dayCardHTML()}${adhkarCardHTML()}</div>
   ${prayerCardHTML()}
   <div class="fbar secframe">
-    <div class="sfh"><b>${icon("star8",'width="17" height="17"')} ${t("الأقسام","Sections")}</b><small>${t("اختر قسماً لتصفّح بطاقاته","Pick a section to browse its cards")}</small></div>
+    <div class="sfh"><b>${icon("star8",'width="18" height="18" style="vertical-align:-3px"')} ${t("الأقسام","Sections")}</b><small>${t("اختر قسماً لتصفّح بطاقاته","Pick a section to browse its cards")}</small></div>
     <div class="secgrid" role="tablist" aria-label="${t("تصفية حسب القسم","Filter by section")}"><button class="chip ${!hs?"on":""}" data-hsec="">${t("الكل","All")} <span class="cn">${pubAll.length}</span></button>${Core.SECTIONS.map(x=>`<button class="chip ${hs===x.id?"on":""}" data-hsec="${x.id}">${esc(secName(x))} <span class="cn">${cnt(x.id)}</span></button>`).join("")}
     ${searchCellHTML()}
     <div class="sortcell" hidden><label class="sr" for="sortSel">${t("الترتيب","Sort")}</label><select id="sortSel">
@@ -2724,8 +2800,6 @@ function viewAbout(){
     <li>${t("الترجمة الإنجليزية للآيات: The Clear Quran للدكتور مصطفى خطاب عبر Quran.com.","English verse translation: The Clear Quran by Dr. Mustafa Khattab, via Quran.com.")}</li>
     <li>${t("الموسوعة الحديثية — الدرر السنية: نص الحديث ودرجته وتخريجه.","Dorar.net hadith encyclopedia: text, grading and references.")}</li>
   </ul><p class="small">${t("هذه صفحة تجريبية، وكل بياناتها محفوظة على هذا الجهاز فقط.","This is a prototype; all its data is stored on this device only.")}</p></div>
-  <div class="panel"><h3>${t("معاينة المواسم","Season preview")}</h3><p class="small">${t("تتغير الواجهة تلقائياً في رمضان والعشر الأواخر وعشر ذي الحجة حسب التقويم الهجري. يمكنك معاينة ذلك الآن:","The interface changes automatically in Ramadan, its last ten nights and the ten days of Dhul-Hijjah, by the Hijri calendar. Preview it now:")}</p>
-    <div class="field"><select id="seasonSel">${[["auto",t("تلقائي حسب التاريخ","Automatic by date")],["ramadan",t("رمضان","Ramadan")],["last10",t("العشر الأواخر","Last ten nights")],["hajj",t("عشر ذي الحجة","Dhul-Hijjah")],["none",t("بلا موسم","No season")]].map(([v,n])=>`<option value="${v}" ${ (state.settings.seasonPreview||"auto")===v?"selected":""}>${esc(n)}</option>`).join("")}</select></div></div>
   <div class="panel fbpanel"><h3>${t("رأيك يهمنا","Your feedback matters")}</h3><p class="small">${t("أرسل ملاحظتك عبر واتساب، وتختار أنت من ترسلها إليه.","Send your feedback on WhatsApp; you choose who receives it.")}</p>
     <a class="btn pri" data-fb="1" href="https://wa.me/" target="_blank" rel="noopener noreferrer">${icon("share")} ${t("أرسل ملاحظتك","Send your feedback")}</a></div>
   <p class="small" style="text-align:center"><button class="linkbtn" data-act="showintro">${t("شاهد المقدمة","Watch the intro")}</button> · <button class="linkbtn" data-nav="review">${t("دخول المراجعين","Reviewer sign-in")}</button></p>
@@ -3102,8 +3176,10 @@ function modal(html, onMount){
   m.addEventListener("click", e=>{ if(e.target===m) closeModal(); });
   if (onMount) onMount(m);
   const first = m.querySelector("input,select,textarea,button"); if(first) first.focus();
+  if (!hModal && !window.__capBack) hModal = hPush("modal");
 }
-function closeModal(){ $("#modalRoot").innerHTML=""; openCardId=null; }
+function closeModal(){ const had = !!$("#modalRoot").firstElementChild; $("#modalRoot").innerHTML=""; openCardId=null;
+  if (had && hModal){ hModal = false; skipPop = true; try{ history.back(); }catch(_){ skipPop = false; } } }
 let openCardId = null, lastTap = null;
 function openCard(id){
   const c = state.cards.find(x=>x.id===id); if(!c) return;
@@ -3132,7 +3208,7 @@ function openAsk(id){
   });
 }
 function openAdd(){
-  modal(`<h3>${t("ماذا تريد أن تضيف؟","What would you like to add?")}</h3><p class="small">${t("اختر النوع، وسأوجّهك إلى القسم المناسب وما يلزم من معلومات. كل بطاقة تمر بالمراجعة قبل النشر.","Pick a type and you'll be guided to the right section and what's needed. Every card is reviewed before publishing.")}</p>
+  modal(`<h3>${t("أضف خاطرة","Add a reflection")}</h3><p class="small">${t("اختر النوع، وسأوجّهك إلى القسم المناسب وما يلزم من معلومات. كل بطاقة تمر بالمراجعة قبل النشر.","Pick a type and you'll be guided to the right section and what's needed. Every card is reviewed before publishing.")}</p>
    <div class="kinds">${Core.ADD_KINDS.map(k=>`<button class="kind" data-kind="${k.id}"><span class="ic">${icon(k.icon)}</span><b>${esc(lang()==="en"?k.labelEn:k.label)}</b><small>${esc(lang()==="en"?k.descEn:k.desc)}</small></button>`).join("")}</div>
    <div style="margin-top:12px"><button class="btn block" id="addcancel">${t("إلغاء","Cancel")}</button></div>`, m=>{
     $("#addcancel",m).onclick = closeModal;
@@ -3183,7 +3259,7 @@ function renderNav(){
 }
 function render(){
   const views = {home:viewHome, about:viewAbout, review:viewReview, saved:viewSaved, paths:viewPaths, contribute:viewContribute, mine:viewMine, channel:viewChannel, path:viewPath};
-  $("#app").dataset.view = route.view;
+  $("#app").dataset.view = route.view; applySeason();
   $("#app").innerHTML = (views[route.view]||viewHome)();
   renderNav();
   if (openCardId){ const sh=$("#modalRoot .sheet"); const c=state.cards.find(x=>x.id===openCardId); if (sh && c && $("#modalRoot [data-act=closecard]")){ const top=sh.scrollTop; sh.innerHTML = `<button class="closex" data-act="closecard" aria-label="${t("إغلاق","Close")}">×</button><div style="clear:both"></div>${cardHTML(c)}`; sh.scrollTop=top; } }
@@ -3334,7 +3410,6 @@ document.addEventListener("click", e=>{
   }
 });
 document.addEventListener("change", e=>{
-  if (e.target.id==="seasonSel"){ state.settings.seasonPreview = e.target.value; save(); toast(t("افتح الرئيسية لترى الموسم","Open Home to see the season")); return; }
   if (e.target.id==="impFile" && e.target.files[0]){
     const r = new FileReader(); r.onload = () => doImport(String(r.result)); r.onerror = () => toast("تعذّرت قراءة الملف"); r.readAsText(e.target.files[0]);
   }
@@ -3352,7 +3427,7 @@ if (!/jsdom/i.test(navigator.userAgent)) setInterval(()=>{ checkAdhan(); const a
 </script>
 <script>
 // إصدار التطبيق، ويقرؤه GitHub Actions رقماً للإصدار
-const APP_VERSION='1.0.2';
+const APP_VERSION='1.0.3';
 (function(){
   var cap = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   // داخل تطبيق أندرويد: الروابط الخارجية (واتساب، يوتيوب، الدرر…) تفتح في تطبيقها أو المتصفح
@@ -3361,6 +3436,18 @@ const APP_VERSION='1.0.2';
     var h = a.href || ""; if (!/^https?:/i.test(h) || h.indexOf(location.origin) === 0) return;
     e.preventDefault(); e.stopPropagation(); location.href = h;
   }, false);
+  // زر الرجوع في أندرويد: يغلق النافذة، ثم يعود للصفحة السابقة، وفي الرئيسية ضغطتان للخروج
+  var AppP = cap && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+  if (AppP) {
+    window.__capBack = true; var lastBack = 0;
+    AppP.addListener("backButton", function(){
+      if (window.dawahBack && window.dawahBack()) return;
+      var now = Date.now();
+      if (now - lastBack < 2000) { AppP.exitApp(); return; }
+      lastBack = now;
+      if (window.toast) window.toast("اضغط مرة أخرى للخروج");
+    });
+  }
   // الموقع: يعمل دون اتصال بعد أول فتح
   if (!cap && "serviceWorker" in navigator && location.protocol === "https:") {
     window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); });
