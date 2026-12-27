@@ -453,6 +453,13 @@ h2.sec svg{display:none}
 .nores b{display:block;font-size:16px;margin-bottom:4px}
 .linkbtn{border:0;background:transparent;color:var(--brand);cursor:pointer;font-size:inherit;padding:0;text-decoration:underline}
 .lessonbox{background:var(--goldSoft);border-radius:12px;padding:10px 14px;line-height:1.9}
+.khatira p{margin:0 0 8px;line-height:1.95}
+.khatira .kcall{font-weight:700;color:var(--brand2)}
+.tfold{margin:4px 0 8px}
+.tfold summary{cursor:pointer;color:var(--gold);font-size:14px}
+.gsteps{margin:0 0 6px;padding-inline-start:22px;line-height:1.9}
+.gsteps li{margin:2px 0}
+.gsteps li::marker{color:var(--goldAccent);font-weight:700}
 .refs{margin:4px 0 0;padding-inline-start:20px;font-size:14px;line-height:1.9}
 .listenoff{display:inline-flex;align-items:center;gap:6px}
 .listenoff .btn[disabled]{opacity:.5;cursor:not-allowed}
@@ -689,13 +696,13 @@ html[data-layout="mobile"] #app{overflow-wrap:anywhere}
 const Core = (() => {
   const SECTIONS = [
     {id:"aqeeda", name:"العقيدة والإيمان", desc:"التوحيد وأركان الإيمان بأدلتها", nameEn:"Creed & Faith", descEn:"Tawhid and the pillars of faith with their evidence", tags:["التوحيد","أسماء الله وصفاته","أركان الإيمان","اليوم الآخر"]},
-    {id:"quran", name:"القرآن وتفسيره", desc:"آية وتفسيرها من كتب التفسير المعتمدة", nameEn:"The Quran & Tafsir", descEn:"A verse with its tafsir from trusted books", tags:["تفسير آية","تدبّر","المساواة","علوم القرآن"]},
+    {id:"quran", name:"القرآن وتفسيره", desc:"آية وتفسيرها من كتب التفسير المعتمدة", nameEn:"The Quran & Tafsir", descEn:"A verse with its tafsir from trusted books", tags:["وقفات مع آيات","تفسير آية","تدبّر","المساواة","علوم القرآن"]},
     {id:"sunnah", name:"السنة وشرحها", desc:"حديث مخرّج مع درجته وشرح مبسّط", nameEn:"Sunnah & Explanation", descEn:"A referenced hadith with its grade and a short explanation", tags:["شرح حديث","النية والإخلاص","أحاديث لا تصح"]},
     {id:"ibadat", name:"العبادات", desc:"أحكام منقولة من فتاوى رسمية فقط", nameEn:"Acts of Worship", descEn:"Rulings quoted from official fatwas only", tags:["الصلاة","الصيام","الزكاة والصدقة","الحج","فتوى منقولة"]},
     {id:"akhlaq", name:"الأخلاق والسلوك", desc:"علاج الثغرات الخلقية بنصوص الوحي", nameEn:"Character & Conduct", descEn:"Healing moral gaps with the texts of revelation", tags:["حفظ اللسان","حق الجار","الصدق","الإحسان"]},
     {id:"family", name:"الأسرة والمجتمع", desc:"قضايا البيت والمجتمع ومشكلاته", nameEn:"Family & Society", descEn:"Home and community issues", tags:["بر الوالدين","الإصلاح بين الناس","الأخوّة","حق الجار","تربية الأبناء","المناسبات"]},
     {id:"media", name:"الفكر والإعلام", desc:"قراءة في المسلسلات والأفكار الرائجة", nameEn:"Ideas & Media", descEn:"Reading TV series and trending ideas", tags:["المسلسلات والبرامج","الأخبار والشائعات","مواقع التواصل","أفكار رائجة"]},
-    {id:"kids", name:"الأطفال", desc:"محتوى هادئ مناسب للصغار ولأهلهم", nameEn:"Children", descEn:"Calm content for children and their parents", tags:["قصص","آداب","تنبيه للأهل"]},
+    {id:"kids", name:"الأطفال", desc:"محتوى هادئ مناسب للصغار ولأهلهم", nameEn:"Children", descEn:"Calm content for children and their parents", tags:["مرشد الآباء","قصص","آداب","تنبيه للأهل"]},
     {id:"newmuslims", name:"المسلمون الجدد", desc:"أساسيات الإسلام خطوة خطوة", nameEn:"New Muslims", descEn:"The basics of Islam, step by step", tags:["الأساسيات","الصلاة للمبتدئين","أسئلة شائعة"]},
     {id:"adhkar", name:"الأذكار", desc:"أذكار الصباح والمساء وأذكار الأحوال، مع عدّاد", nameEn:"Adhkar", descEn:"Morning, evening and daily-situation adhkar, with a counter", tags:["أذكار الصباح","أذكار المساء","النوم والاستيقاظ","الركوب والسفر","الخروج من البيت","دخول البيت","الطعام","المطر","الكرب والهم","أذكار عامة"]},
     {id:"seerah", name:"السيرة والتاريخ الإسلامي", desc:"سيرة النبي ﷺ وأصحابه والتاريخ", nameEn:"Seerah & Islamic History", descEn:"The life of the Prophet ﷺ, his Companions, and history", tags:["السيرة النبوية","الصحابة","التاريخ الإسلامي"]}
@@ -1019,6 +1026,30 @@ if (typeof module !== "undefined") module.exports = Core;
 <script>
 /* ===== البيانات الأولية: نصوص منقولة حرفياً من مصادرها (انظر رابط كل بطاقة) ===== */
 const SEED = [
+ {
+  "id": "c-kursi-waqfa",
+  "section": "quran",
+  "branch": "وقفات مع آيات",
+  "tags": [],
+  "type": "ayah",
+  "ref": "سورة البقرة: 255",
+  "refEn": "2:255",
+  "status": "published",
+  "title": "وقفة مع آية الكرسي: ﴿وَلَا يَـُٔودُهُۥ حِفْظُهُمَا﴾",
+  "titleEn": "A pause with Ayat al-Kursi: “preserving them does not weary Him”",
+  "tafsirFold": true,
+  "explanationLabel": "الشرح",
+  "explanationSrc": "مختصر من التفسير الميسّر وتفسير السعدي على Quran.com.",
+  "explanation": "«يؤوده» أي: يُثقله. فحفظ السماوات والأرض لا يُثقل الله سبحانه، وقد أمسكهما أن تزولا من غير تعب ولا نصب. هو الحي القيوم القائم على كل شيء، لا تأخذه سِنَة أي نعاس ولا نوم، وعلمه محيط بجميع الكائنات ماضيها وحاضرها ومستقبلها.",
+  "khatira": "تأمل: في اللحظة نفسها التي تقرأ فيها هذه الكلمات، يحفظ الله السماوات والأرض، ويسمع دعاء ملايين البشر بلغاتهم، ويرزق الطير في عشه، والسمك في بحره، والجنين في ظلمة رحم أمه، ويجبر قلباً منكسراً في مكان لا تعرفه، ويفتح باباً لعبد ظن أن الأبواب أغلقت. لا يشغله شأن عن شأن، ولا ينقص عطاؤه من ملكه شيئاً، ولا يتعب من كثرة السائلين.\n\nفإذا كان حفظ السماوات والأرض لا يؤوده، أفيؤوده حفظك أنت؟ همّك الذي أثقل صدرك، وذنبك الذي أخجلك، وحاجتك التي استحييت أن تطلبها من الناس، كلها عند من لا يعجزه شيء. سله بقلب مطمئن، فأنت تطلب من العلي العظيم.",
+  "link": "https://quran.com/2/255/tafsirs/ar-tafsir-muyassar",
+  "quoteKind": "ayah",
+  "quote": "ٱللَّهُ لَآ إِلَـٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ ۚ لَا تَأْخُذُهُۥ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُۥ مَا فِى ٱلسَّمَـٰوَٰتِ وَمَا فِى ٱلْأَرْضِ ۗ مَن ذَا ٱلَّذِى يَشْفَعُ عِندَهُۥٓ إِلَّا بِإِذْنِهِۦ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَىْءٍ مِّنْ عِلْمِهِۦٓ إِلَّا بِمَا شَآءَ ۚ وَسِعَ كُرْسِيُّهُ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضَ ۖ وَلَا يَـُٔودُهُۥ حِفْظُهُمَا ۚ وَهُوَ ٱلْعَلِىُّ ٱلْعَظِيمُ",
+  "tafsirText": "الله الذي لا يستحق الألوهية والعبودية إلا هو، الحيُّ الذي له جميع معاني الحياة الكاملة كما يليق بجلاله، القائم على كل شيء، لا تأخذه سِنَة أي: نعاس، ولا نوم، كل ما في السماوات وما في الأرض ملك له، ولا يتجاسر أحد أن يشفع عنده إلا بإذنه، محيط علمه بجميع الكائنات ماضيها وحاضرها ومستقبلها، يعلم ما بين أيدي الخلائق من الأمور المستقبلة، وما خلفهم من الأمور الماضية، ولا يَطَّلعُ أحد من الخلق على شيء من علمه إلا بما أعلمه الله وأطلعه عليه. وسع كرسيه السماوات والأرض، والكرسي: هو موضع قدمي الرب -جل جلاله- ولا يعلم كيفيته إلا الله سبحانه، ولا يثقله سبحانه حفظهما، وهو العلي بذاته وصفاته على جميع مخلوقاته، الجامع لجميع صفات العظمة والكبرياء. وهذه الآية أعظم آية في القرآن، وتسمى: (آية الكرسي) .",
+  "tafsirSource": "التفسير الميسّر — مجمع الملك فهد لطباعة المصحف الشريف",
+  "source": "نص الآية والتفسير الميسّر من موقع Quran.com",
+  "verified": true
+ },
  {
   "id": "c-ikhlas",
   "section": "aqeeda",
@@ -1791,6 +1822,163 @@ const SEED = [
   "season": "hajj",
   "placeholderNote": "بطاقة موسمية نموذجية. يُضاف الحديث الوارد في فضلها منقولاً من الدرر السنية مع درجته.",
   "explanation": ""
+ },
+ {
+  "id": "c-guide-screen",
+  "type": "topic",
+  "ref": "سورة التحريم: 6",
+  "refEn": "66:6",
+  "title": "الشاشة التي تربّي بدلاً عنا",
+  "titleEn": "When the screen raises our children",
+  "intro": "طفل لا يأكل إلا والجوال أمامه، ولا ينام إلا على مقطع، ويغضب بشدة إذا سُحب منه الجهاز. المشكلة ليست في الجهاز وحده، بل حين يصير هو المربّي والمهدّئ والمكافأة في كل وقت.",
+  "steps": [
+   "حدّد وقتاً واضحاً للشاشة، واثبت عليه بهدوء.",
+   "لا شاشات قبل النوم بساعة، ولا على مائدة الطعام.",
+   "قدّم بديلاً قبل المنع: لعب، رسم، رياضة، أو وقت معك.",
+   "راقب ما يشاهده، ولا تتركه وحده مع محتوى لا يعرف قيم بيتك."
+  ],
+  "explanation": "تأمر الآية المؤمنين أن يحفظوا أنفسهم وأهليهم، وحفظ الأهل يشمل متابعة ما يدخل قلوب الأبناء وعقولهم.",
+  "moral": "المنع وحده يصنع صراعاً، أما البديل والحضور فيصنعان تربية. اسأل نفسك: من يربّي ابني أكثر، أنا أم الشاشة؟",
+  "section": "kids",
+  "branch": "مرشد الآباء",
+  "tags": [],
+  "status": "published",
+  "guide": true,
+  "link": "https://quran.com/66/6/tafsirs/ar-tafsir-muyassar",
+  "quoteKind": "ayah",
+  "quote": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ قُوٓا۟ أَنفُسَكُمْ وَأَهْلِيكُمْ نَارًا وَقُودُهَا ٱلنَّاسُ وَٱلْحِجَارَةُ عَلَيْهَا مَلَـٰٓئِكَةٌ غِلَاظٌ شِدَادٌ لَّا يَعْصُونَ ٱللَّهَ مَآ أَمَرَهُمْ وَيَفْعَلُونَ مَا يُؤْمَرُونَ",
+  "tafsirText": "يا أيها الذين صدَّقوا الله ورسوله وعملوا بشرعه، احفظوا أنفسكم بفعل ما أمركم الله به وترك ما نهاكم عنه، واحفظوا أهليكم بما تحفظون به أنفسكم من نار وقودها الناس والحجارة، يقوم على تعذيب أهلها ملائكة أقوياء قساة في معاملاتهم، لا يخالفون الله في أمره، وينفذون ما يؤمرون به.",
+  "tafsirSource": "التفسير الميسّر — مجمع الملك فهد لطباعة المصحف الشريف",
+  "source": "نص الآية والتفسير الميسّر من موقع Quran.com",
+  "verified": true
+ },
+ {
+  "id": "c-guide-cartoon",
+  "type": "hadith",
+  "title": "ألوان زاهية... ورسائل خفية",
+  "titleEn": "Bright colours, hidden messages",
+  "intro": "مسلسل أو كرتون بألوان جميلة وشخصيات لطيفة، لكنه يمرّر للطفل أفكاراً لا تناسب عمره ولا قيم أسرته: علاقات محرّمة تُقدَّم حباً بريئاً، أو سخرية من الدين، أو عنف يُقدَّم بطولة، أو كذب يُقدَّم ذكاءً.",
+  "steps": [
+   "شاهد حلقة بنفسك قبل أن يشاهدها ابنك.",
+   "اسأله بعد المشاهدة: ما الذي أعجبك؟ وما الذي تراه خطأ؟",
+   "علّمه أن جمال الشكل لا يعني صلاح المضمون.",
+   "وفّر بدائل ممتعة وآمنة، فالطفل لا يترك الفراغ فارغاً."
+  ],
+  "explanation": "يجعل الحديث الرجل راعياً على أهل بيته، والمرأة راعية على بيت زوجها وولده، وكل راعٍ مسؤول عن رعيته، ومن رعايتهم أن تعرف ما يشاهده أبناؤك.",
+  "moral": "ليس كل ما يُضحك الطفل ينفعه، وليس كل ملوّن بريئاً. عين الأب الواعية تحمي قبل أن تعالج.",
+  "section": "kids",
+  "branch": "مرشد الآباء",
+  "tags": [],
+  "status": "published",
+  "guide": true,
+  "link": "https://dorar.net/hadith/search?q=%D9%83%D9%84%D9%83%D9%85%20%D8%B1%D8%A7%D8%B9%20%D9%88%D9%83%D9%84%D9%83%D9%85%20%D9%85%D8%B3%D8%A4%D9%88%D9%84%20%D8%B9%D9%86%20%D8%B1%D8%B9%D9%8A%D8%AA%D9%87",
+  "quoteKind": "hadith",
+  "quote": "كُلُّكُم راعٍ وكُلُّكُم مَسؤولٌ عن رَعيَّتِه، والأميرُ راعٍ، والرَّجُلُ راعٍ على أهلِ بَيتِه، والمَرأةُ راعيةٌ على بَيتِ زَوجِها وولَدِه، فكُلُّكُم راعٍ وكُلُّكُم مَسؤولٌ عن رَعيَّتِه.",
+  "hadith": {
+   "grade": "صحيح",
+   "narrator": "عبدالله بن عمر",
+   "muhaddith": "البخاري",
+   "book": "صحيح البخاري",
+   "num": "5200",
+   "takhrij": "صحيح البخاري (5200)"
+  },
+  "source": "الموسوعة الحديثية — الدرر السنية",
+  "verified": true
+ },
+ {
+  "id": "c-guide-phone",
+  "type": "topic",
+  "ref": "سورة البقرة: 44",
+  "refEn": "2:44",
+  "title": "جوال الأب... أول درس للابن",
+  "titleEn": "A father's phone, a child's first lesson",
+  "intro": "نطلب من أبنائنا ترك الجوال، ونحن نمسك جوالاتنا على الطعام، وفي المجلس، وقبل النوم، وحتى وهم يحدثوننا. الطفل لا يسمع كلامنا فقط، بل يقلّد ما يراه كل يوم.",
+  "steps": [
+   "ضع جوالك بعيداً وقت الطعام ووقت حديث ابنك معك.",
+   "انظر في عينيه حين يكلّمك، فهذا عنده أهم من أي إشعار.",
+   "اتفقوا على وقت عائلي بلا شاشات، وابدأ بنفسك.",
+   "اعترف بخطئك إن أخطأت، فالقدوة الصادقة أقوى من المثالية المصطنعة."
+  ],
+  "explanation": "نزلت الآية في عتاب من يأمرون الناس بالخير ويتركون أنفسهم، كما في التفسير الميسر، وفيها تنبيه لكل من يطلب من غيره ما لا يفعله.",
+  "moral": "ابنك مرآتك قبل أن يكون تلميذك. إن أردت أن يترك الشاشة، فأرِه أولاً كيف تتركها أنت.",
+  "section": "kids",
+  "branch": "مرشد الآباء",
+  "tags": [],
+  "status": "published",
+  "guide": true,
+  "link": "https://quran.com/2/44/tafsirs/ar-tafsir-muyassar",
+  "quoteKind": "ayah",
+  "quote": "أَتَأْمُرُونَ ٱلنَّاسَ بِٱلْبِرِّ وَتَنسَوْنَ أَنفُسَكُمْ وَأَنتُمْ تَتْلُونَ ٱلْكِتَـٰبَ ۚ أَفَلَا تَعْقِلُونَ",
+  "tafsirText": "ما أقبح حالَكم وحالَ علمائكم حين تأمرون الناس بعمل الخيرات، وتتركون أنفسكم، فلا تأمرونها بالخير العظيم، وهو الإسلام، وأنتم تقرءون التوراة، التي فيها صفات محمد صلى الله عليه وسلم، ووجوب الإيمان به!! أفلا تستعملون عقولكم استعمالا صحيحًا؟",
+  "tafsirSource": "التفسير الميسّر — مجمع الملك فهد لطباعة المصحف الشريف",
+  "source": "نص الآية والتفسير الميسّر من موقع Quran.com",
+  "verified": true
+ },
+ {
+  "id": "c-guide-shout",
+  "type": "hadith",
+  "title": "الصراخ يوقف السلوك... ولا يبني الإنسان",
+  "titleEn": "Shouting stops behaviour, but doesn't build a person",
+  "intro": "أخطأ الطفل، فارتفع صوت الأب واهتز البيت، وسكت الطفل خوفاً لا فهماً. تكرّر المشهد حتى صار الصراخ لغة البيت، وصار الابن إما عنيداً متمرداً أو خائفاً منكسراً.",
+  "steps": [
+   "اهدأ أولاً، فلا تربية صحيحة في لحظة غضب.",
+   "انزل إلى مستوى طفلك، وكلّمه بحزم وهدوء معاً.",
+   "اشرح الخطأ ونتيجته، واتفقا على إصلاحه.",
+   "امدح الصواب كما تنبّه على الخطأ، فالتشجيع يبني ما لا يبنيه التخويف."
+  ],
+  "explanation": "أوصى النبي ﷺ رجلاً طلب الوصية بترك الغضب، وكرّرها عليه مراراً، فضبط الغضب أول الطريق إلى التربية الهادئة.",
+  "moral": "الحزم لا يحتاج صراخاً، والهيبة لا تُبنى بالخوف. صوتك الهادئ اليوم يصير صوت ضمير ابنك غداً.",
+  "section": "kids",
+  "branch": "مرشد الآباء",
+  "tags": [],
+  "status": "published",
+  "guide": true,
+  "link": "https://dorar.net/hadith/search?q=%D8%A3%D9%88%D8%B5%D9%86%D9%8A%20%D9%82%D8%A7%D9%84%20%D9%84%D8%A7%20%D8%AA%D8%BA%D8%B6%D8%A8%20%D9%81%D8%B1%D8%AF%D8%AF%20%D9%85%D8%B1%D8%A7%D8%B1%D8%A7",
+  "quoteKind": "hadith",
+  "quote": "أنَّ رَجُلًا قال للنَّبيِّ صلَّى اللهُ عليه وسلَّم: أوصِني، قال: لا تَغضَبْ. فرَدَّدَ مِرارًا، قال: لا تَغضَبْ.",
+  "hadith": {
+   "grade": "صحيح",
+   "narrator": "أبو هريرة",
+   "muhaddith": "البخاري",
+   "book": "صحيح البخاري",
+   "num": "6116",
+   "takhrij": "صحيح البخاري (6116)"
+  },
+  "source": "الموسوعة الحديثية — الدرر السنية",
+  "verified": true
+ },
+ {
+  "id": "c-guide-compare",
+  "type": "hadith",
+  "title": "قارنته بأخيه... فخسرتهما معاً",
+  "titleEn": "Compared with his brother, and both were lost",
+  "intro": "«انظر إلى أخيك، هو أشطر منك»، «لماذا لست مثل ابن عمك؟». كلمات يقصد بها الأب التحفيز، لكنها تزرع في قلب الابن شعوراً بالنقص، وغيرة من أخيه، وكرهاً للنجاح نفسه.",
+  "steps": [
+   "قارن ابنك بنفسه أمس، لا بغيره اليوم.",
+   "اكتشف موهبته الخاصة، فلكل طفل باب يلمع منه.",
+   "امدح الجهد والمحاولة، لا النتيجة فقط.",
+   "اعدل بين أبنائك في الحب والاهتمام والهدايا قدر المستطاع."
+  ],
+  "explanation": "جاء الحديث في عطية خصّ بها أبٌ أحد أبنائه، فأمره النبي ﷺ بالعدل بين الأولاد، فردّ عطيته. والعدل بينهم يحفظ قلوبهم من الغيرة والشعور بالنقص.",
+  "moral": "المقارنة تكسر الثقة ولا تصنع التفوق. ابنك لا يحتاج أن يكون نسخة من أحد، بل أن يؤمن أن له قيمة كما هو.",
+  "section": "kids",
+  "branch": "مرشد الآباء",
+  "tags": [],
+  "status": "published",
+  "guide": true,
+  "link": "https://dorar.net/hadith/search?q=%D9%81%D8%A7%D8%AA%D9%82%D9%88%D8%A7%20%D8%A7%D9%84%D9%84%D9%87%20%D9%88%D8%A7%D8%B9%D8%AF%D9%84%D9%88%D8%A7%20%D8%A8%D9%8A%D9%86%20%D8%A3%D9%88%D9%84%D8%A7%D8%AF%D9%83%D9%85",
+  "quoteKind": "hadith",
+  "quote": "أعطاني أبي عَطيَّةً، فقالت عَمرةُ بنتُ رَواحةَ: لا أرضى حتَّى تُشهدَ رَسولَ اللهِ صلَّى اللهُ عليه وسلَّم، فأتى رَسولَ اللهِ صلَّى اللهُ عليه وسلَّم، فقال: إنِّي أعطَيتُ ابني مِن عَمرةَ بنتِ رَواحةَ عَطيَّةً، فأمَرَتني أن أُشهدَكَ يا رَسولَ اللهِ، قال: أعطَيتَ سائِرَ ولَدِكَ مِثلَ هذا؟ قال: لا، قال: فاتَّقوا اللهَ واعدِلوا بينَ أولادِكُم، قال: فرَجَعَ فرَدَّ عَطيَّتَه.",
+  "hadith": {
+   "grade": "صحيح",
+   "narrator": "النعمان بن بشير",
+   "muhaddith": "البخاري",
+   "book": "صحيح البخاري",
+   "num": "2587",
+   "takhrij": "صحيح البخاري (2587)"
+  },
+  "source": "الموسوعة الحديثية — الدرر السنية",
+  "verified": true
  }
 ];
 </script>
@@ -2315,7 +2503,8 @@ function cardHTML(c, opts={}){
   if (ch) body += `<button class="chan" data-chan="${esc(ch.id)}">${icon("shield")} ${esc(en?ch.nameEn:ch.name)} ${ch.verified?`· ${t("قناة موثّقة","verified channel")}`:""}</button>`;
   const intro = en && c.introEn ? c.introEn : c.intro;
   if (c.story) body += `<div class="storynote">${t("قصة للعبرة، وليست حدثاً حقيقياً.","An illustrative story, not a real event.")}</div>`;
-  if (intro) body += `<div class="lbl">${c.story?t("القصة","The story"):Core.isKhatira(c)?t("الخاطرة","The reflection"):t("الفكرة","The idea")}</div><div class="intro" ${en&&!c.introEn?'dir="rtl" lang="ar"':""}>${esc(intro)}</div>`;
+  if (intro) body += `<div class="lbl">${c.story?t("القصة","The story"):c.guide?t("الموقف","The situation"):Core.isKhatira(c)?t("الخاطرة","The reflection"):t("الفكرة","The idea")}</div><div class="intro" ${en&&!c.introEn?'dir="rtl" lang="ar"':""}>${esc(intro)}</div>`;
+  if (c.guide && c.steps && c.steps.length) body += `<div class="lbl">${t("ماذا تفعل أنت؟","What can you do?")}</div><ol class="gsteps" ${en?'dir="rtl" lang="ar"':""}>${c.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`;
   if (Core.isKhatira(c)) body += `<div class="khnote">${t("خاطرة شخصية، وليست نصاً شرعياً.","A personal reflection, not a religious text.")}</div>`;
   if (c.placeholder){
     body += `<div class="lbl">${t("النص المنقول","Quoted text")}</div><div class="ph-box"><b>${t("نموذج — بانتظار النص الموثق.","Sample — awaiting verified text.")}</b><br><span dir="rtl" lang="ar">${esc(c.placeholderNote||"")}</span></div>`;
@@ -2346,11 +2535,14 @@ function cardHTML(c, opts={}){
     if (en){
       body += `<div class="lbl">English translation</div>` + (c.quoteEn ? `<div class="tafsir" dir="ltr" lang="en">${esc(c.quoteEn)}</div><div class="expl-note">${esc(c.quoteEnSource||"")}</div>` : pendingEn);
     }
-    if (c.tafsirText) body += `<div class="lbl">${esc(en?"Tafsir al-Muyassar (Arabic only)":(c.tafsirSource||"التفسير"))}</div><div class="tafsir" dir="rtl" lang="ar">${esc(c.tafsirText)}</div>`;
+    if (c.tafsirText && !c.tafsirFold) body += `<div class="lbl">${esc(en?"Tafsir al-Muyassar (Arabic only)":(c.tafsirSource||"التفسير"))}</div><div class="tafsir" dir="rtl" lang="ar">${esc(c.tafsirText)}</div>`;
   }
   const ex = en ? c.explanationEn : c.explanation;
-  if (ex) body += `<div class="lbl">${t("شرح مبسّط","Short explanation")}</div><div class="expl">${esc(ex)}</div><div class="expl-note">${t("صياغة المنصة لتقريب المعنى، وليست جزءاً من النص المنقول.","Written by the platform to clarify the meaning; not part of the quoted text.")}</div>`;
+  if (ex && c.explanationLabel) body += `<div class="lbl">${t(c.explanationLabel,"Explanation")}</div><div class="expl" ${en&&!c.explanationEn?'dir="rtl" lang="ar"':""}>${esc(ex)}</div><div class="expl-note">${esc(c.explanationSrc||"")}</div>${c.tafsirText&&c.tafsirFold?`<details class="tfold"><summary>${t("التفسير الميسّر كاملاً","Full Tafsir al-Muyassar (Arabic)")}</summary><div class="tafsir" dir="rtl" lang="ar">${esc(c.tafsirText)}</div><div class="expl-note">${esc(c.tafsirSource||"")}</div></details>`:""}`;
+  else if (ex) body += `<div class="lbl">${t("شرح مبسّط","Short explanation")}</div><div class="expl">${esc(ex)}</div><div class="expl-note">${t("صياغة المنصة لتقريب المعنى، وليست جزءاً من النص المنقول.","Written by the platform to clarify the meaning; not part of the quoted text.")}</div>`;
   else if (en && c.explanation) body += `<div class="lbl">Short explanation</div><div class="expl" dir="rtl" lang="ar">${esc(c.explanation)}</div><div class="expl-note">English explanation pending.</div>`;
+  if (c.khatira) body += `<div class="lbl">${t("الخاطرة","The reflection")}</div><div class="khatira" dir="rtl" lang="ar">${c.khatira.split("\n\n").map((p,i,a)=>`<p${i===a.length-1&&a.length>1?' class="kcall"':""}>${esc(p)}</p>`).join("")}</div>`;
+  if (c.moral) body += `<div class="lbl">${t("المغزى والعبرة","The lesson")}</div><div class="lessonbox" dir="rtl" lang="ar">${esc(c.moral)}</div>`;
   if (!c.placeholder && c.sources && c.sources.some(x=>x.name||x.link)) body += `<div class="src"><b>${t("المصادر","Sources")}:</b><ul class="srclist">${c.sources.filter(x=>x.name||x.link).map(x=>`<li><span dir="auto">${esc(x.name||"")}</span> ${Core.isUrl(x.link)?`— <a href="${esc(x.link)}" target="_blank" rel="noopener">${t("الرابط","Link")}</a>`:""}</li>`).join("")}</ul></div>`;
   else if (!c.placeholder && (c.source || c.link)) body += `<div class="src">${t("المصدر","Source")}: <span dir="auto">${esc(c.source||"")}</span> ${Core.isUrl(c.link)?`— <a href="${esc(c.link)}" target="_blank" rel="noopener noreferrer">${t("افتح المصدر","Open source")}</a>`:""}</div>`;
   if (opts.showHistory && c.history && c.history.length){
@@ -2392,7 +2584,8 @@ function timeAgo(iso){
 function feedText(c){
   if (c.placeholder) return {txt:c.placeholderNote||"", qr:false};
   if (c.evidence && c.evidence.length && !(c.story && c.intro)){ const e=c.evidence[0]; return {txt:e.text||c.intro||"", qr:e.kind==="ayah"}; }
-  if (c.story && c.intro) return {txt:(lang()==="en"&&c.introEn)?c.introEn:c.intro, qr:false, en:lang()==="en"&&!!c.introEn};
+  if (c.khatira) return {txt:c.khatira.split("\n\n")[0], qr:false};
+  if ((c.story || c.guide) && c.intro) return {txt:(lang()==="en"&&c.introEn)?c.introEn:c.intro, qr:false, en:lang()==="en"&&!!c.introEn};
   if (c.type==="dhikr" && c.dhikr) return {txt:c.dhikr, qr:false};
   if (c.quote) return {txt:c.quote, qr:Core.quoteKindOf(c)==="ayah"};
   return {txt:c.intro||c.explanation||"", qr:false};
@@ -2663,7 +2856,7 @@ function viewHome(){
     return `<div class="season">${icon(S[3],'width="22" height="22"')} <span style="flex:1">${esc(name)}</span>${tag}</div>${n?`<div class="seasonrow c${list.length}" style="--n:${n}">${list.map(feedCard).join("")}${txt}</div>`:""}`; })() : "";
   const topicsHit = results ? Core.searchTopics(route.q) : [];
   const hs = route.homeSec || "", sort = route.sort || "latest", ht = route.homeTag || "";
-  const list = sortCards(homeList(), sort);
+  const list0 = sortCards(homeList(), sort), list = hs ? list0.filter(c=>c.guide).concat(list0.filter(c=>!c.guide)) : list0;
   const S = hs ? sec(hs) : null;
   const usedTags = S ? [...new Set(Core.publicCards(state.cards).filter(c=>c.section===hs).flatMap(c=>[c.branch].concat(c.tags||[])).filter(Boolean))] : [];
   const brs = S ? (S.tags||[]).filter(x=>usedTags.includes(x)).concat(usedTags.filter(x=>!(S.tags||[]).includes(x))) : [];
@@ -3427,7 +3620,7 @@ if (!/jsdom/i.test(navigator.userAgent)) setInterval(()=>{ checkAdhan(); const a
 </script>
 <script>
 // إصدار التطبيق، ويقرؤه GitHub Actions رقماً للإصدار
-const APP_VERSION='1.0.3';
+const APP_VERSION='1.0.4';
 (function(){
   var cap = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   // داخل تطبيق أندرويد: الروابط الخارجية (واتساب، يوتيوب، الدرر…) تفتح في تطبيقها أو المتصفح
